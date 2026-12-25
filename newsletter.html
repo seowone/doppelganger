@@ -29,7 +29,6 @@
       background: var(--card);
       border: 1px solid var(--border);
     }
-    /* 1. 상단 헤더 */
     .header {
       text-align: center;
       padding: 22px 20px;
@@ -41,40 +40,31 @@
       font-weight: 900;
       letter-spacing: 1.5px;
     }
-    .dots {
-      display: inline-flex; gap: 6px; margin-bottom: 6px;
-    }
+    .dots { display: inline-flex; gap: 6px; margin-bottom: 6px; }
     .dot { width: 8px; height: 8px; border-radius: 50%; }
     .dot.mint { background: var(--mint); }
     .dot.magenta { background: var(--magenta); }
 
-    /* 공통 섹션 */
     .section {
       padding: 22px 24px;
       border-bottom: 1px solid var(--border);
     }
-    .intro {
-      font-size: 13.5px;
-      color: #d4d4d8;
-    }
+    .intro { font-size: 13.5px; color: #d4d4d8; }
 
-    /* 2. 메인 기사 대표 이미지 */
-    .hero-img {
+    /* 메인 기사 대표 이미지 */
+    .hero-img-wrap {
       width: 100%;
-      aspect-ratio: 16 / 10;
-      background: radial-gradient(circle at 25% 30%, rgba(0,209,193,0.28), transparent 50%),
-                  radial-gradient(circle at 75% 70%, rgba(255,46,147,0.28), transparent 50%),
-                  var(--box);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
       border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 16px;
-      font-weight: 700;
+      background: var(--box);
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
     }
 
-    /* 3. 메인 기사 제목 & 본문 */
     .headline-bar {
       background: var(--box);
       border-top: 1px solid var(--border);
@@ -91,7 +81,6 @@
       gap: 10px;
     }
 
-    /* 4. 본편 알림 CTA 바 */
     .cta-bar {
       display: block;
       text-align: center;
@@ -106,22 +95,25 @@
     }
     .cta-bar:hover { opacity: 0.9; }
 
-    /* 5. 2단 카드 영역 */
+    /* 2단 카드 영역 */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
     }
     .card-2 .thumb {
+      width: 100%;
       aspect-ratio: 4 / 3;
       background: var(--box);
       border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      font-size: 12px;
+      overflow: hidden;
       margin-bottom: 10px;
+    }
+    .card-2 .thumb img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
     .card-2 h3 {
       font-size: 14px;
@@ -129,12 +121,8 @@
       margin-bottom: 4px;
       color: var(--mint);
     }
-    .card-2 p {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .card-2 p { font-size: 12.5px; color: var(--muted); }
 
-    /* 6. 중앙 인용구/하이라이트 박스 */
     .quote-box {
       background: var(--box);
       border-left: 3px solid var(--magenta);
@@ -143,7 +131,6 @@
       color: #e4e4e7;
     }
 
-    /* 7. 3단 미니 카드 영역 */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -160,12 +147,8 @@
       margin-bottom: 6px;
       color: var(--text);
     }
-    .card-3 p {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .card-3 p { font-size: 12px; color: var(--muted); }
 
-    /* 8. 푸터 */
     .footer {
       padding: 20px 24px;
       font-size: 12px;
@@ -190,7 +173,6 @@
 </head>
 <body>
   <div class="newsletter">
-    <!-- 헤더 -->
     <header class="header">
       <div class="dots">
         <span class="dot mint"></span>
@@ -199,7 +181,6 @@
       <h1>DOPPELGÄNGER : SWITCH LOG</h1>
     </header>
 
-    <!-- 인트로 문구 -->
     <div class="section">
       <p class="intro">
         안녕하세요, 〈도플갱어: 너 누구야?〉 공식 뉴스레터 <strong>SWITCH LOG</strong>입니다.
@@ -207,17 +188,17 @@
       </p>
     </div>
 
-    <!-- 메인 기사 대표 이미지 -->
+    <!-- 이미지 1: 메인 기사 대표 이미지 -->
     <div class="section">
-      <div class="hero-img">메인 기사 대표 이미지 (이미지 교체 가능)</div>
+      <div class="hero-img-wrap">
+        <img src="main-banner.jpg" alt="도플갱어: 너 누구야? 메인 배너" />
+      </div>
     </div>
 
-    <!-- 메인 기사 헤드라인 바 -->
     <div class="headline-bar">
       예고 없는 셔터 소리, 두 세계의 경계가 무너진 순간
     </div>
 
-    <!-- 메인 기사 본문 -->
     <div class="section">
       <div class="article-body">
         <p>
@@ -230,35 +211,36 @@
       </div>
     </div>
 
-    <!-- CTA 바 -->
     <a class="cta-bar" href="index.html">
       내일 오후 6시 1화 본편 알림 받기 →
     </a>
 
-    <!-- 2단 콘텐츠 영역 -->
+    <!-- 이미지 2, 3: 2단 카드 영역 -->
     <div class="section">
       <div class="grid-2">
         <div class="card-2">
-          <div class="thumb">서브 이미지 01</div>
+          <div class="thumb">
+            <img src="sub-01.jpg" alt="배우의 첫 음악방송 리허설" />
+          </div>
           <h3>배우의 첫 음악방송 리허설</h3>
           <p>인이어와 카메라 빨간 불 앞에서 시작된 낯선 하루, 그 첫 번째 기록을 공개합니다.</p>
         </div>
         <div class="card-2">
-          <div class="thumb">서브 이미지 02</div>
+          <div class="thumb">
+            <img src="sub-02.jpg" alt="아이돌의 첫 씬 촬영기" />
+          </div>
           <h3>아이돌의 첫 씬 촬영기</h3>
           <p>대사 한 줄의 호흡이 만들어낸 반전 몰입감. 현장 스태프들이 놀란 순간을 담았습니다.</p>
         </div>
       </div>
     </div>
 
-    <!-- 인용구 / 하이라이트 -->
     <div class="section">
       <div class="quote-box">
         “처음엔 완전히 다른 세계인 줄 알았는데, 막상 부딪혀 보니 우리가 똑같이 치열하게 고민하는 지점이 있더라고요.” — 첫 번째 옴니버스 비하인드 인터뷰 중
       </div>
     </div>
 
-    <!-- 3단 미니 카드 영역 -->
     <div class="section">
       <div class="grid-3">
         <div class="card-3">
@@ -276,7 +258,6 @@
       </div>
     </div>
 
-    <!-- 푸터 -->
     <footer class="footer">
       <div>
         <strong>DOPPELGÄNGER : SWITCH LOG</strong><br />
