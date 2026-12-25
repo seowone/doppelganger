@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>도플갱어: 너 누구야? | 공식 뉴스레터</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --card: #14141d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --mint: #00d1c1;
+      --magenta: #ff2e93;
+      --border: #27273a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border);
+      padding-bottom: 14px; margin-bottom: 28px;
+    }
+    .header-box {
+      background: linear-gradient(135deg, rgba(0,209,193,0.16), rgba(255,46,147,0.16)), var(--card);
+      border: 1px solid var(--border); border-radius: 18px; padding: 32px 24px;
+      margin-bottom: 24px;
+    }
+    .issue { font-size: 12px; font-weight: 800; color: var(--mint); letter-spacing: 1px; margin-bottom: 8px; }
+    h1 { font-size: 28px; font-weight: 900; margin-bottom: 10px; line-height: 1.3; }
+    .lead { font-size: 14.5px; color: #d1d5db; }
+    .article {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
+      background: rgba(255,46,147,0.18); color: var(--magenta);
+    }
+    .tag.mint { background: rgba(0,209,193,0.18); color: var(--mint); }
+    .article h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .article p { font-size: 14px; color: var(--muted); }
+    .subscribe {
+      background: #0f0f17; border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; text-align: center; margin-top: 26px;
+    }
+    .subscribe h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .subscribe p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .form-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    input[type="email"] {
+      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px;
+    }
+    button {
+      padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(90deg, var(--mint), var(--magenta));
+      color: #000; font-weight: 800; font-size: 14px;
+    }
+    .msg { font-size: 13px; color: var(--mint); margin-top: 10px; display: none; }
+    .nav-back { text-align: center; margin-top: 28px; }
+    .nav-back a {
+      color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700;
+      border: 1px solid var(--border); padding: 10px 20px; border-radius: 10px; background: var(--card);
+    }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 36px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span>Doppelgänger Newsletter</span>
+      <span>2026.12 VOL.01</span>
+    </div>
+
+    <div class="header-box">
+      <div class="issue">ISSUE #01 • OPENING SPECIAL</div>
+      <h1>두 세계가 충돌하는 순간,<br />〈도플갱어: 너 누구야?〉 뉴스레터</h1>
+      <p class="lead">
+        방송 비하인드부터 옴니버스 음원·뮤직비디오 제작기, 그리고 숏폼 하이라이트 소식까지 가장 먼저 전해드립니다.
+      </p>
+    </div>
+
+    <article class="article">
+      <span class="tag mint">EPISODE UPDATE</span>
+      <h2>3부작 옴니버스 라인업 공개: 배우 × 아이돌의 본업 체인지</h2>
+      <p>
+        연기 현장의 디테일에 익숙한 배우가 음악방송 생방송 무대에 오르고, 화려한 퍼포먼스가 일상인 아이돌이 장편 씬의 주인공이 됩니다.
+        두 세계의 문법이 정면으로 부딪히는 첫 번째 에피소드의 관전 포인트를 정리했습니다.
+      </p>
+    </article>
+
+    <article class="article">
+      <span class="tag">DESIGN NOTE</span>
+      <h2>피어리뷰 반영 완료! 비주얼 브랜딩 리뉴얼 소식</h2>
+      <p>
+        독자 피드백을 반영해 블랙·그레이 베이스에 시안 민트(#00D1C1)와 핫 마젠타(#FF2E93) 강조색을 본격 도입했습니다.
+        로고의 움라우트 두 점(¨)은 이제 독립 그래픽 모티프로 분리되어 배너, 숏츠, 앨범 패키지 전반에서 두 주인공을 상징합니다.
+      </p>
+    </article>
+
+    <article class="article">
+      <span class="tag mint">MUSIC & MV</span>
+      <h2>방송 이후에도 계속되는 프로젝트: 음원 & 앨범 패키지 발매 예정</h2>
+      <p>
+        프로그램의 여운을 그대로 담은 스페셜 싱글 음원과 시네마틱 뮤직비디오, 한정 앨범 패키지가 순차적으로 공개됩니다.
+        뉴스레터 구독자분들께 티저 이미지와 메이킹 노트를 가장 먼저 발송해 드립니다.
+      </p>
+    </article>
+
+    <div class="subscribe">
+      <h3>뉴스레터 구독하기</h3>
+      <p>새로운 에피소드와 음원 발매 소식을 이메일로 받아보세요.</p>
+      <div class="form-row">
+        <input type="email" id="emailInput" placeholder="이메일 주소를 입력하세요" />
+        <button type="button" onclick="subscribe()">구독 신청</button>
+      </div>
+      <div class="msg" id="subMsg">구독 신청이 완료되었습니다! (데모 페이지)</div>
+    </div>
+
+    <div class="nav-back">
+      <a href="index.html">← 프로그램 소개 페이지로 돌아가기</a>
+    </div>
+
+    <footer>
+      © 2026 도플갱어: 너 누구야? | tvN / TVING 가상 프로그램 뉴스레터
+    </footer>
+  </div>
+
+  <script>
+    function subscribe() {
+      const input = document.getElementById("emailInput");
+      const msg = document.getElementById("subMsg");
+      if (!input.value.trim()) {
+        alert("이메일 주소를 입력해 주세요.");
+        return;
+      }
+      msg.style.display = "block";
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
