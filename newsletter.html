@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>도플갱어: 너 누구야? | 공식 뉴스레터</title>
+  <title>DOPPELGÄNGER : SWITCH LOG | 뉴스레터</title>
   <style>
     :root {
       --bg: #0a0a0f;
       --card: #14141d;
+      --box: #1c1c28;
       --text: #f3f4f6;
-      --muted: #9ca3af;
+      --muted: #a1a1aa;
       --mint: #00d1c1;
       --magenta: #ff2e93;
-      --border: #27273a;
+      --border: #2a2a3d;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -20,130 +21,269 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      padding: 24px 16px 60px;
     }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--border);
-      padding-bottom: 14px; margin-bottom: 28px;
+    .newsletter {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
     }
-    .header-box {
-      background: linear-gradient(135deg, rgba(0,209,193,0.16), rgba(255,46,147,0.16)), var(--card);
-      border: 1px solid var(--border); border-radius: 18px; padding: 32px 24px;
-      margin-bottom: 24px;
+    /* 1. 상단 헤더 */
+    .header {
+      text-align: center;
+      padding: 22px 20px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(0,209,193,0.12), rgba(255,46,147,0.12));
     }
-    .issue { font-size: 12px; font-weight: 800; color: var(--mint); letter-spacing: 1px; margin-bottom: 8px; }
-    h1 { font-size: 28px; font-weight: 900; margin-bottom: 10px; line-height: 1.3; }
-    .lead { font-size: 14.5px; color: #d1d5db; }
-    .article {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; margin-bottom: 18px;
+    .header h1 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
     }
-    .tag {
-      display: inline-block; font-size: 11px; font-weight: 800;
-      padding: 3px 9px; border-radius: 6px; margin-bottom: 10px;
-      background: rgba(255,46,147,0.18); color: var(--magenta);
+    .dots {
+      display: inline-flex; gap: 6px; margin-bottom: 6px;
     }
-    .tag.mint { background: rgba(0,209,193,0.18); color: var(--mint); }
-    .article h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-    .article p { font-size: 14px; color: var(--muted); }
-    .subscribe {
-      background: #0f0f17; border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; text-align: center; margin-top: 26px;
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.mint { background: var(--mint); }
+    .dot.magenta { background: var(--magenta); }
+
+    /* 공통 섹션 */
+    .section {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--border);
     }
-    .subscribe h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
-    .subscribe p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .form-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    input[type="email"] {
-      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 14px;
+    .intro {
+      font-size: 13.5px;
+      color: #d4d4d8;
     }
-    button {
-      padding: 12px 20px; border-radius: 10px; border: none; cursor: pointer;
+
+    /* 2. 메인 기사 대표 이미지 */
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: radial-gradient(circle at 25% 30%, rgba(0,209,193,0.28), transparent 50%),
+                  radial-gradient(circle at 75% 70%, rgba(255,46,147,0.28), transparent 50%),
+                  var(--box);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* 3. 메인 기사 제목 & 본문 */
+    .headline-bar {
+      background: var(--box);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .article-body {
+      font-size: 14px;
+      color: #d4d4d8;
+      display: grid;
+      gap: 10px;
+    }
+
+    /* 4. 본편 알림 CTA 바 */
+    .cta-bar {
+      display: block;
+      text-align: center;
+      text-decoration: none;
       background: linear-gradient(90deg, var(--mint), var(--magenta));
-      color: #000; font-weight: 800; font-size: 14px;
+      color: #000;
+      font-size: 17px;
+      font-weight: 900;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: opacity 0.2s;
     }
-    .msg { font-size: 13px; color: var(--mint); margin-top: 10px; display: none; }
-    .nav-back { text-align: center; margin-top: 28px; }
-    .nav-back a {
-      color: var(--text); text-decoration: none; font-size: 14px; font-weight: 700;
-      border: 1px solid var(--border); padding: 10px 20px; border-radius: 10px; background: var(--card);
+    .cta-bar:hover { opacity: 0.9; }
+
+    /* 5. 2단 카드 영역 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
-    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 36px; }
+    .card-2 .thumb {
+      aspect-ratio: 4 / 3;
+      background: var(--box);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .card-2 h3 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--mint);
+    }
+    .card-2 p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* 6. 중앙 인용구/하이라이트 박스 */
+    .quote-box {
+      background: var(--box);
+      border-left: 3px solid var(--magenta);
+      padding: 18px 20px;
+      font-size: 14px;
+      color: #e4e4e7;
+    }
+
+    /* 7. 3단 미니 카드 영역 */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .card-3 {
+      background: var(--box);
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    .card-3 h4 {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .card-3 p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* 8. 푸터 */
+    .footer {
+      padding: 20px 24px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #0f0f17;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-link {
+      color: var(--mint);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <span>Doppelgänger Newsletter</span>
-      <span>2026.12 VOL.01</span>
-    </div>
-
-    <div class="header-box">
-      <div class="issue">ISSUE #01 • OPENING SPECIAL</div>
-      <h1>두 세계가 충돌하는 순간,<br />〈도플갱어: 너 누구야?〉 뉴스레터</h1>
-      <p class="lead">
-        방송 비하인드부터 옴니버스 음원·뮤직비디오 제작기, 그리고 숏폼 하이라이트 소식까지 가장 먼저 전해드립니다.
-      </p>
-    </div>
-
-    <article class="article">
-      <span class="tag mint">EPISODE UPDATE</span>
-      <h2>3부작 옴니버스 라인업 공개: 배우 × 아이돌의 본업 체인지</h2>
-      <p>
-        연기 현장의 디테일에 익숙한 배우가 음악방송 생방송 무대에 오르고, 화려한 퍼포먼스가 일상인 아이돌이 장편 씬의 주인공이 됩니다.
-        두 세계의 문법이 정면으로 부딪히는 첫 번째 에피소드의 관전 포인트를 정리했습니다.
-      </p>
-    </article>
-
-    <article class="article">
-      <span class="tag">DESIGN NOTE</span>
-      <h2>피어리뷰 반영 완료! 비주얼 브랜딩 리뉴얼 소식</h2>
-      <p>
-        독자 피드백을 반영해 블랙·그레이 베이스에 시안 민트(#00D1C1)와 핫 마젠타(#FF2E93) 강조색을 본격 도입했습니다.
-        로고의 움라우트 두 점(¨)은 이제 독립 그래픽 모티프로 분리되어 배너, 숏츠, 앨범 패키지 전반에서 두 주인공을 상징합니다.
-      </p>
-    </article>
-
-    <article class="article">
-      <span class="tag mint">MUSIC & MV</span>
-      <h2>방송 이후에도 계속되는 프로젝트: 음원 & 앨범 패키지 발매 예정</h2>
-      <p>
-        프로그램의 여운을 그대로 담은 스페셜 싱글 음원과 시네마틱 뮤직비디오, 한정 앨범 패키지가 순차적으로 공개됩니다.
-        뉴스레터 구독자분들께 티저 이미지와 메이킹 노트를 가장 먼저 발송해 드립니다.
-      </p>
-    </article>
-
-    <div class="subscribe">
-      <h3>뉴스레터 구독하기</h3>
-      <p>새로운 에피소드와 음원 발매 소식을 이메일로 받아보세요.</p>
-      <div class="form-row">
-        <input type="email" id="emailInput" placeholder="이메일 주소를 입력하세요" />
-        <button type="button" onclick="subscribe()">구독 신청</button>
+  <div class="newsletter">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="dots">
+        <span class="dot mint"></span>
+        <span class="dot magenta"></span>
       </div>
-      <div class="msg" id="subMsg">구독 신청이 완료되었습니다! (데모 페이지)</div>
+      <h1>DOPPELGÄNGER : SWITCH LOG</h1>
+    </header>
+
+    <!-- 인트로 문구 -->
+    <div class="section">
+      <p class="intro">
+        안녕하세요, 〈도플갱어: 너 누구야?〉 공식 뉴스레터 <strong>SWITCH LOG</strong>입니다.
+        서로 다른 영역의 톱스타가 일상과 본업을 바꾸어 경험하며 만들어내는 예측 불가 케미와 비하인드를 가장 먼저 전해드립니다.
+      </p>
     </div>
 
-    <div class="nav-back">
-      <a href="index.html">← 프로그램 소개 페이지로 돌아가기</a>
+    <!-- 메인 기사 대표 이미지 -->
+    <div class="section">
+      <div class="hero-img">메인 기사 대표 이미지 (이미지 교체 가능)</div>
     </div>
 
-    <footer>
-      © 2026 도플갱어: 너 누구야? | tvN / TVING 가상 프로그램 뉴스레터
+    <!-- 메인 기사 헤드라인 바 -->
+    <div class="headline-bar">
+      예고 없는 셔터 소리, 두 세계의 경계가 무너진 순간
+    </div>
+
+    <!-- 메인 기사 본문 -->
+    <div class="section">
+      <div class="article-body">
+        <p>
+          익숙한 무대를 벗어난 두 톱스타가 서로의 하루를 통째로 바꿨습니다.
+          연기 현장의 디테일에 익숙한 배우는 음악방송 생방송 무대 위에서, 화려한 퍼포먼스가 일상인 아이돌은 장편 씬의 카메라 앞에서 예상치 못한 충돌을 마주합니다.
+        </p>
+        <p>
+          이번 첫 번째 SWITCH LOG에서는 본업 체인지 직후의 리얼한 시행착오와 시네마틱한 현장 비하인드, 그리고 방송 이후 이어질 스페셜 음원·뮤직비디오 프로젝트 소식까지 한 번에 정리했습니다.
+        </p>
+      </div>
+    </div>
+
+    <!-- CTA 바 -->
+    <a class="cta-bar" href="index.html">
+      내일 오후 6시 1화 본편 알림 받기 →
+    </a>
+
+    <!-- 2단 콘텐츠 영역 -->
+    <div class="section">
+      <div class="grid-2">
+        <div class="card-2">
+          <div class="thumb">서브 이미지 01</div>
+          <h3>배우의 첫 음악방송 리허설</h3>
+          <p>인이어와 카메라 빨간 불 앞에서 시작된 낯선 하루, 그 첫 번째 기록을 공개합니다.</p>
+        </div>
+        <div class="card-2">
+          <div class="thumb">서브 이미지 02</div>
+          <h3>아이돌의 첫 씬 촬영기</h3>
+          <p>대사 한 줄의 호흡이 만들어낸 반전 몰입감. 현장 스태프들이 놀란 순간을 담았습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 인용구 / 하이라이트 -->
+    <div class="section">
+      <div class="quote-box">
+        “처음엔 완전히 다른 세계인 줄 알았는데, 막상 부딪혀 보니 우리가 똑같이 치열하게 고민하는 지점이 있더라고요.” — 첫 번째 옴니버스 비하인드 인터뷰 중
+      </div>
+    </div>
+
+    <!-- 3단 미니 카드 영역 -->
+    <div class="section">
+      <div class="grid-3">
+        <div class="card-3">
+          <h4>01. 본업 체인지 클립</h4>
+          <p>하이라이트 숏츠로 먼저 만나는 두 주인공의 첫 만남.</p>
+        </div>
+        <div class="card-3">
+          <h4>02. 비주얼 리뉴얼</h4>
+          <p>민트·마젠타 컬러와 두 점(¨) 모티프가 더해진 새 브랜딩.</p>
+        </div>
+        <div class="card-3">
+          <h4>03. 음원 &amp; MV 예고</h4>
+          <p>방송 직후 공개될 스페셜 싱글과 앨범 패키지 일정 안내.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+      <div>
+        <strong>DOPPELGÄNGER : SWITCH LOG</strong><br />
+        tvN / TVING 가상 프로그램 뉴스레터
+      </div>
+      <a class="back-link" href="index.html">← 프로그램 소개로</a>
     </footer>
   </div>
-
-  <script>
-    function subscribe() {
-      const input = document.getElementById("emailInput");
-      const msg = document.getElementById("subMsg");
-      if (!input.value.trim()) {
-        alert("이메일 주소를 입력해 주세요.");
-        return;
-      }
-      msg.style.display = "block";
-      input.value = "";
-    }
-  </script>
 </body>
 </html>
